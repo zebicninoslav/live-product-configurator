@@ -1,0 +1,226 @@
+/* Live Product Configurator */
+
+.lpc {
+	--lpc-accent: var(--wp--preset--color--primary, #1e4a3c);
+	--lpc-line: color-mix(in srgb, currentColor 14%, transparent);
+	--lpc-soft: color-mix(in srgb, currentColor 5%, transparent);
+	--lpc-radius: 16px;
+	margin: 1.5rem 0;
+}
+
+/* On configurable products the app replaces the image gallery. */
+body.lpc-product .woocommerce-product-gallery,
+body.lpc-product .wp-block-woocommerce-product-image-gallery,
+body.lpc-product .wp-block-column:has(> .wp-block-woocommerce-product-image-gallery) {
+	display: none !important;
+}
+body.lpc-product div.product .summary,
+body.lpc-product .wp-block-columns:has(.lpc) > .wp-block-column {
+	width: 100% !important;
+	float: none !important;
+	flex-basis: 100% !important;
+}
+
+.lpc-fallback .lpc-preview svg { width: 100%; height: auto; }
+
+.lpc-app {
+	display: grid;
+	grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+	align-items: start;
+}
+@media (max-width: 860px) {
+	.lpc-app { grid-template-columns: 1fr; }
+}
+
+/* Stage */
+.lpc-stage {
+	position: sticky;
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + 5rem);
+}
+.lpc-stage__canvas {
+	border-radius: calc(var(--lpc-radius) + 8px);
+	background:
+		radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--lpc-accent) 10%, transparent), transparent 65%),
+		var(--lpc-soft);
+	border: 1px solid var(--lpc-line);
+	aspect-ratio: 4 / 3;
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+}
+.lpc-svg { width: 100%; height: auto; overflow: visible; }
+.lpc-fill { transition: fill 0.35s ease; }
+.lpc-anim { transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), rx 0.45s ease; transform-box: view-box; }
+@media (prefers-reduced-motion: no-preference) {
+	.lpc-float { animation: lpc-float 5s ease-in-out infinite; }
+}
+@keyframes lpc-float {
+	50% { translate: 0 -6px; }
+}
+
+.lpc-stage__tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 0.9rem;
+}
+.lpc-tool {
+	appearance: none;
+	border: 1px solid var(--lpc-line);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 0.85rem;
+	padding: 0.5rem 0.9rem;
+	border-radius: 999px;
+	cursor: pointer;
+	transition: border-color 0.2s, background-color 0.2s;
+}
+.lpc-tool:hover { border-color: currentColor; }
+.lpc-tool--ghost { border-color: transparent; opacity: 0.7; }
+
+/* Steps */
+.lpc-panel { display: grid; gap: 0.25rem; }
+
+.lpc-step {
+	margin: 0;
+	padding: 1.1rem 0;
+	border: 0;
+	border-bottom: 1px solid var(--lpc-line);
+	min-width: 0;
+}
+.lpc-step__head {
+	float: left; /* lets the legend sit inside the fieldset flow in all browsers */
+	display: flex;
+	align-items: baseline;
+	gap: 0.6rem;
+	width: 100%;
+	padding: 0;
+	margin-bottom: 0.8rem;
+	font-weight: 600;
+}
+.lpc-step__num { font-size: 0.75rem; opacity: 0.5; font-variant-numeric: tabular-nums; }
+.lpc-step__value { margin-left: auto; font-weight: 400; opacity: 0.65; font-size: 0.9em; }
+
+.lpc-options { display: flex; flex-wrap: wrap; gap: 0.55rem; clear: both; }
+.lpc-text { clear: both; }
+
+.lpc-option {
+	appearance: none;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	border: 1px solid var(--lpc-line);
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	font-size: 0.92rem;
+	border-radius: 999px;
+	padding: 0.55rem 0.95rem;
+	cursor: pointer;
+	transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+.lpc-option:hover { border-color: currentColor; }
+.lpc-option:focus-visible { outline: 2px solid var(--lpc-accent); outline-offset: 2px; }
+.lpc-option.is-selected {
+	border-color: var(--lpc-accent);
+	box-shadow: 0 0 0 1px var(--lpc-accent);
+	background: color-mix(in srgb, var(--lpc-accent) 8%, transparent);
+}
+.lpc-option__price { font-size: 0.8em; opacity: 0.65; }
+
+.lpc-options--color .lpc-option {
+	padding: 3px;
+	width: 40px;
+	height: 40px;
+	justify-content: center;
+}
+.lpc-option__swatch {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border-radius: 50%;
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.lpc-text { display: flex; align-items: center; gap: 0.75rem; }
+.lpc-text input {
+	flex: 1;
+	min-width: 0;
+	font: inherit;
+	padding: 0.7rem 0.9rem;
+	border: 1px solid var(--lpc-line);
+	border-radius: 10px;
+	background: transparent;
+	color: inherit;
+}
+.lpc-text input:focus { outline: 2px solid var(--lpc-accent); outline-offset: 1px; }
+.lpc-text__meta { font-size: 0.8rem; opacity: 0.6; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Buy box */
+.lpc-buy {
+	margin-top: 1rem;
+	padding: 1.25rem;
+	border-radius: var(--lpc-radius);
+	background: var(--lpc-soft);
+	border: 1px solid var(--lpc-line);
+}
+.lpc-buy__price { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.lpc-buy__amount { font-size: 2rem; font-weight: 600; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.lpc-buy__detail { font-size: 0.85rem; opacity: 0.65; }
+.lpc-buy__row { display: flex; gap: 0.6rem; }
+.lpc-qty {
+	width: 4.5rem;
+	font: inherit;
+	text-align: center;
+	border: 1px solid var(--lpc-line);
+	border-radius: 999px;
+	background: transparent;
+	color: inherit;
+}
+.lpc-add {
+	flex: 1;
+	border: 0;
+	border-radius: 999px;
+	padding: 0.95rem 1.4rem;
+	background: var(--lpc-accent);
+	color: var(--wp--preset--color--base, #fff);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+}
+.lpc-add:hover { filter: brightness(1.1); }
+
+.lpc-toast {
+	position: fixed;
+	left: 50%;
+	bottom: 1.5rem;
+	translate: -50% 1rem;
+	opacity: 0;
+	pointer-events: none;
+	padding: 0.7rem 1.1rem;
+	border-radius: 999px;
+	background: #16201b;
+	color: #fff;
+	font-size: 0.9rem;
+	transition: opacity 0.25s, translate 0.3s;
+	z-index: 1000;
+}
+.lpc-toast.is-visible { opacity: 1; translate: -50% 0; }
+
+/* Cart thumbnail */
+.lpc-thumb svg { width: 100%; height: auto; max-width: 120px; }
+
+.lpc .screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lpc-fill, .lpc-anim, .lpc-option, .lpc-toast { transition: none; }
+}
